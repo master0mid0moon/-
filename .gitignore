@@ -1,0 +1,39 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated weather, forecasts and comparison data
+/results/
+/weekly_results/
+/weather_cache/
+/legacy_data/
+/research_v24/
+/reports/
+/observation_labels.csv
+/SHA256SUMS.json
+*.zip
+
+# Personal observations, exported records and parameter settings
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+*.db-*
+/BaselSunset/
+/profiles/
+scoring_profile.json
+Basel_Sunset_History_*.csv
+
+# Local secrets and temporary files
+.env
+.env.*
+*.tmp

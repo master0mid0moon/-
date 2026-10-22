@@ -1,0 +1,3 @@
+# The forecasting program otherwise uses only Python's standard library.
+# IANA time-zone database is needed on Windows for Europe/Zurich and DST.
+tzdata>=2025.2

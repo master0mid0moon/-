@@ -1,0 +1,105 @@
+资料来源（核查日期：2026-10-22）
+
+完整公式与每节对应资料见 MODEL_FORMULAS_中文.md。
+以下资料解释气象模式、光学现象与数据接口，不代表本程序的评分权重已经校准。
+
+ICON 官方 2026.04 大气动力与物理说明
+https://docs.icon-model.org/2026.04/documentation/atmosphere/atmosphere.html
+
+DWD: Working with the ICON Model (2025)
+https://doi.org/10.5676/DWD_pub/nwv/icon_tutorial2025
+
+DWD GRIB2 参数表
+https://www.dwd.de/DE/leistungen/bufr_erweiterungen_national/grib2_parameter_tab.pdf?view=nasPublication
+
+DWD ICON-D2 业务系统与 KENDA 资料同化说明
+https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/icon_d2/pdf_2021/pdf_icon_system_10_02_2021.pdf?__blob=publicationFile&v=3
+
+MeteoSwiss: Ensemble-Datenassimilation
+https://www.meteoschweiz.admin.ch/wetter/warn-und-prognosesysteme/icon-prognosesysteme/ensemble-datenassimilation.html
+
+ECMWF CY50R1, Part 3: Dynamics and Numerical Procedures
+https://www.ecmwf.int/en/elibrary/81733-ifs-documentation-cy50r1-part-3-dynamics-and-numerical-procedures
+
+ECMWF CY50R1, Part 4: Physical Processes
+https://www.ecmwf.int/en/elibrary/81734-ifs-documentation-cy50r1-part-4-physical-processes
+
+ECMWF CY50R1, Part 2: Data Assimilation
+https://www.ecmwf.int/en/elibrary/81732-ifs-documentation-cy50r1-part-2-data-assimilation
+
+ECMWF Forecast User Guide: 4D-Var
+https://confluence.ecmwf.int/spaces/FUG/pages/673550616/Section+2A.6+Model+Data+Assimilation+4D-Var
+
+ECMWF: IFS Cycle 50r1 业务实施说明
+https://confluence.ecmwf.int/spaces/FCST/pages/567162191/Implementation+of+IFS+Cycle+50r1
+
+ECMWF: operational spectral-transform dynamics and finite-volume option
+https://www.ecmwf.int/en/newsletter/158/meteorology/nonhydrostatic-finite-volume-option-ifs
+
+ECMWF ecRad 培训: Cloud overlap parametrization
+https://events.ecmwf.int/event/331/contributions/3791/attachments/2397/4159/09.10_hogan_2023_ecrad_handson_expanded.pdf
+
+Open-Meteo Forecast API 变量、单位与插值说明
+https://open-meteo.com/en/docs
+
+Open-Meteo DWD ICON API
+https://open-meteo.com/en/docs/dwd-api
+
+Open-Meteo MeteoSwiss ICON API
+https://open-meteo.com/en/docs/meteoswiss-api
+
+Open-Meteo ECMWF API
+https://open-meteo.com/en/docs/ecmwf-api
+
+Open-Meteo Single Runs API
+https://open-meteo.com/en/docs/single-runs-api
+
+Open-Meteo Historical Forecast API
+https://open-meteo.com/en/docs/historical-forecast-api
+
+Open-Meteo Historical Weather API
+https://open-meteo.com/en/docs/historical-weather-api
+
+NOAA: The Color of Clouds
+https://www.noaa.gov/jetstream/clouds/color-of-clouds
+
+MeteoSwiss: Ciel rougeoyant - a l'aube et au crepuscule
+https://www.meteosuisse.admin.ch/meteo/meteo-et-climat-de-a-a-z/ciel-rougeoyant-a-l-aube-et-au-crepuscule.html
+
+NOAA: Solar Calculation Details
+https://gml.noaa.gov/grad/solcalc/calcdetails.html
+
+USNO: Rise, Set, and Twilight Definitions
+https://aa.usno.navy.mil/faq/RST_defs
+
+WMO International Cloud Atlas: Colour
+https://cloudatlas.wmo.int/en/appearance-of-clouds-colour.html
+
+Saito et al. (2013): 摄影和辐射传输研究暮光气溶胶效应
+https://doi.org/10.2151/sola.2013-004
+
+Lee and Mollner (2017): 晴空暮光高光谱观测与模拟
+https://doi.org/10.1364/AO.56.00G179
+
+Toledo (2026): 暮光颜色指数与高云高度
+https://doi.org/10.5194/amt-19-5905-2026
+
+Lin et al. (2026): 三类暮光机器学习预测研究
+https://doi.org/10.1175/JAMC-D-25-0206.1
+
+Emde et al. (2016): libRadtran 辐射传输软件
+https://doi.org/10.5194/gmd-9-1647-2016
+
+libRadtran 官方 MYSTIC 球面暮光示例
+https://www.libradtran.org/doku.php?id=basic_usage
+
+Open-Meteo individual-member Ensemble API
+https://open-meteo.com/en/docs/ensemble-api
+
+数据使用与署名
+https://open-meteo.com/en/licence
+天气数据来源为 Open-Meteo 及原始提供机构 DWD、MeteoSwiss、ECMWF。遵循数据服务的许可、署名及使用条款。
+
+文献范围
+Lin 等（2026）的深圳暮光颜色研究仅核查了出版方摘要。本程序没有取得并复现其训练权重，也没有将论文性能当作巴塞尔验证结果。
+太阳阶段与假设云高给出条件性观察参考，不是逐分钟真实颜色预报。集合分位数是成员指数分布，不是经过校准的晚霞概率。
