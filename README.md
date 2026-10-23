@@ -1,15 +1,22 @@
 # 巴塞尔晚霞 · Basel Sunset
 
-Python 桌面程序，用天气预报辅助判断巴塞尔的晚霞观赏条件。当前版本 **v2.5**，界面为中文，时间统一使用 **Europe/Zurich**。
+桌面程序，用天气预报辅助判断巴塞尔的晚霞观赏条件。当前版本 **v2.5.0**，界面为中文，时间统一使用 **Europe/Zurich**。
 
 ## 快速开始
 
-需要 **Python 3.10 或更新版本**、Tkinter 和可访问 Open-Meteo 的网络。
+**[打开下载页面 →](https://github.com/master0mid0moon/-/releases/latest)**
 
-### Windows
+| 版本 | 下载 | 启动 |
+| --- | --- | --- |
+| Windows 便携版（推荐） | `BaselSunset-v2.5.0-Windows-x64.zip` | 完整解压，双击 `BaselSunset.exe`；无需 Python |
+| Python 源码版 | `BaselSunset-v2.5.0-Python.zip` | 安装 Python 后，按下方说明启动 |
 
-1. 点击仓库右上方 **Code → Download ZIP**，完整解压。
-2. 安装 Python，保留安装器中的 Tcl/Tk 支持。
+Windows 便携版适用于 Windows 10/11、64 位 Intel/AMD 电脑。请保留后台程序和 `_internal` 文件夹。两个版本查询天气都需要联网。
+
+### Python 源码版 · Windows
+
+1. 下载上面的 Python 包，完整解压；也可使用仓库的 **Code → Download ZIP**。
+2. 安装 **Python 3.10 或更新版本**，保留安装器中的 Tcl/Tk 支持。
 3. 双击 **`start_windows.bat`**。脚本会安装时区数据并启动界面。
 
 也可以在程序目录打开终端：
@@ -19,7 +26,7 @@ py -3 -m pip install -r requirements.txt
 py -3 launch_gui.py
 ```
 
-### macOS / Linux
+### Python 源码版 · macOS / Linux
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -65,7 +72,7 @@ python3 launch_gui.py
 | `tests/` | 使用合成数据的离线软件测试 |
 | `test1.py` | 仓库原有的旧版 METAR 程序，新版不依赖它 |
 
-程序首次运行后会按需创建 `results/`、`weather_cache/` 等目录。预报及反馈默认保存在用户数据目录下的 `BaselSunset/history.sqlite3`；Windows 通常为 `%LOCALAPPDATA%\BaselSunset\`，DIY 方案保存在同目录的 `profiles/`。
+预报及反馈默认保存在用户数据目录下的 `BaselSunset/history.sqlite3`；Windows 通常为 `%LOCALAPPDATA%\BaselSunset\`，DIY 方案保存在同目录的 `profiles/`。Windows 便携版的结果与天气缓存也放在该目录，更新程序会保留记录；源码版的结果与缓存按需创建在程序目录中。
 
 记录保存在本机，不会自动上传到 GitHub。如需备份，请先关闭程序，再复制记录目录。仓库不包含历史日期对比数据、天气缓存、个人观察记录或生成的预报文件；`.gitignore` 会排除这些内容。
 
@@ -92,7 +99,9 @@ py -3 ensemble_forecast.py --help
 python -m unittest discover -s tests -p "test_*.py" -q
 ```
 
-当前 **190 项离线检查通过**，覆盖评分、数据缺失、时区、参数保存、历史反馈及界面操作逻辑。测试不需要历史天气对比文件；GUI 测试使用控件替身，不代表完成了 Windows 实机视觉测试。
+共 **196 项离线检查**，覆盖评分、数据缺失、时区、参数保存、历史反馈、界面操作逻辑和打包后的启动命令。发布流程还会在 Windows 中实际启动打包程序，检查八个界面标签页及后台计算入口；结果随 Release 的 `build-info.json` 提供。检查不需要历史天气对比文件，不代表人工视觉验收或预报准确性验证。
+
+复现构建及维护 Release 的方法见 [构建说明](BUILDING.md)。
 
 ## 数据来源
 

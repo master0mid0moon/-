@@ -23,6 +23,7 @@ from scoring_profiles import (FACTOR_KEYS, ProfileStore, default_profile, make_p
                               save_profile_file, reweight_result)
 from formula_reference import reference_text, reference_sections
 from twilight_timing import build_twilight_analysis
+from app_runtime import working_directory, worker_command
 
 BASE = Path(__file__).resolve().parent
 SHORT_MODEL_IDS = ("icon_d2", "icon_eu", "meteoswiss_icon_ch2")
@@ -431,7 +432,7 @@ class SunsetApp:
             messagebox.showinfo("集合日期", "此接口只提供当前起报的集合，不能回测历史日期。", parent=self.root)
             return
         model = ENSEMBLE_CHOICES[self.ensemble_choice_var.get()]
-        output = BASE / "results" / f"ensemble_{model}_{selected.isoformat()}"
+        output = working_directory(BASE) / "results" / f"ensemble_{model}_{selected.isoformat()}"
         self._start(["--date", selected.isoformat(), "--model", model, "--output", str(output)], output, script_name="ensemble_forecast.py")
 
     def _show_ensemble(self, diagnostic, save_new=False):
@@ -1082,7 +1083,7 @@ class SunsetApp:
         if selected < zurich_today():
             messagebox.showinfo("历史日期", "所选日期已过去，请使用‘回测历史日期’。", parent=self.root)
             return
-        output = BASE / "results" / f"forecast_{selected.isoformat()}"
+        output = working_directory(BASE) / "results" / f"forecast_{selected.isoformat()}"
         self._start(["predict", "--date", selected.isoformat(), "--models", models, "--output", str(output)], output)
 
     def _history(self):
@@ -1092,7 +1093,7 @@ class SunsetApp:
         if selected >= zurich_today():
             messagebox.showinfo("回测日期", "历史回测请选择今天以前的日期。", parent=self.root)
             return
-        output = BASE / "results" / f"backtest_{selected.isoformat()}"
+        output = working_directory(BASE) / "results" / f"backtest_{selected.isoformat()}"
         self._start(["backtest", "--dates", selected.isoformat(), "--models", models, "--source", "single-run", "--run-hour", "0", "--decision-hour", "12", "--output", str(output)], output)
 
     def _week(self):
@@ -1106,7 +1107,7 @@ class SunsetApp:
         except ValueError as exc:
             messagebox.showerror("起始日期", str(exc), parent=self.root)
             return
-        output = BASE / "results" / f"weekly_{start.isoformat()}"
+        output = working_directory(BASE) / "results" / f"weekly_{start.isoformat()}"
         self._start(["--start-date", start.isoformat(), "--days", "7", "--output", str(output)], output, script_name="weekly_forecast.py")
 
     def _append(self, content):
@@ -1122,7 +1123,7 @@ class SunsetApp:
         if self.running:
             return
         program = BASE / script_name
-        if not program.exists():
+        if not getattr(sys, "frozen", False) and not program.exists():
             messagebox.showerror("文件缺失", f"找不到 {script_name}，请完整解压程序。", parent=self.root)
             return
         try:
@@ -1174,7 +1175,9 @@ class SunsetApp:
         try:
             env = os.environ.copy()
             env["PYTHONUNBUFFERED"], env["PYTHONIOENCODING"] = "1", "utf-8"
-            process = subprocess.Popen([sys.executable, "-u", str(program), *args], cwd=BASE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", env=env, creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+            directory = working_directory(BASE)
+            directory.mkdir(parents=True, exist_ok=True)
+            process = subprocess.Popen(worker_command(program, args), cwd=directory, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", env=env, creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
             self.process = process
             if self.stop_requested.is_set():
                 process.terminate()

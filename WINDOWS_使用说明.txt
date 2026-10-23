@@ -1,0 +1,20 @@
+巴塞尔晚霞 · Windows 便携版
+
+1. 完整解压下载的 ZIP 文件。
+2. 打开 BaselSunset 文件夹，双击 BaselSunset.exe。
+3. 选择日期，点击“查看预报”。天气查询需要联网。
+
+适用于 Windows 10/11，64 位 Intel/AMD 电脑。不需要安装 Python。
+请保留 BaselSunsetWorker.exe 和 _internal 文件夹，不要只复制主程序。
+BaselSunsetWorker.exe 是后台计算程序，无须单独打开。
+
+程序未使用商业代码签名证书。请从项目的 GitHub Release 页面下载：
+https://github.com/master0mid0moon/-/releases/latest
+
+预报、缓存、DIY 参数和观察反馈保存在：
+%LOCALAPPDATA%\BaselSunset\
+更新程序时，关闭旧版，解压新版后启动即可；个人记录保留。
+备份前请关闭程序，再复制上述数据目录。
+
+指数是观赏条件参考，不是晚霞发生概率。时段和颜色为条件性提示。
+完整使用说明见 README.md；计算依据见 MODEL_FORMULAS_中文.md。

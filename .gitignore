@@ -37,3 +37,9 @@ Basel_Sunset_History_*.csv
 .env
 .env.*
 *.tmp
+
+# Release build outputs
+/build/
+/dist/
+/release-assets/
+/release-smoke.json
