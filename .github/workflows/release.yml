@@ -3,7 +3,10 @@ name: Build and publish release
 on:
   push:
     branches: [main]
-    paths: [release-version.txt]
+    paths:
+      - release-version.txt
+      - .github/workflows/release.yml
+      - scripts/**
   workflow_dispatch:
 
 permissions:

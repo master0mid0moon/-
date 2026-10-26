@@ -8,6 +8,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -154,7 +155,9 @@ class ObservationTimingMigrationTests(unittest.TestCase):
     def test_v1_database_retains_records_and_migrates_idempotently(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / 'v1.sqlite3'
-            with sqlite3.connect(path) as connection:
+            # sqlite3's own context manager commits/rolls back but does not
+            # close the connection. Windows cannot delete the open database.
+            with closing(sqlite3.connect(path)) as connection, connection:
                 connection.executescript('''
                     CREATE TABLE feedback (
                         feedback_id TEXT PRIMARY KEY, prediction_id TEXT,
@@ -177,7 +180,7 @@ class ObservationTimingMigrationTests(unittest.TestCase):
                     self.assertEqual(old['notes'], 'did not observe')
                     if len(store.list_feedback()) == 1:
                         store.save_feedback(date='2025-09-03', timing_details={'colors': '金色'})
-            with sqlite3.connect(path) as connection:
+            with closing(sqlite3.connect(path)) as connection:
                 self.assertEqual(connection.execute('PRAGMA user_version').fetchone()[0], 2)
                 self.assertEqual(connection.execute('SELECT COUNT(*) FROM feedback').fetchone()[0], 2)
                 self.assertEqual(connection.execute('SELECT details_json FROM feedback WHERE feedback_id=?', ('fb_old',)).fetchone()[0], '{}')
